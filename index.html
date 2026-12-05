@@ -4,431 +4,370 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmad Mosis – IT-Systemadministrator · Cloud</title>
-<meta name="description" content="Ahmad Mosis – IT-Systemadministrator und Cloud Engineer (Azure & AWS) in Paderborn.">
+<meta name="description" content="Ahmad Mosis – IT-Systemadministrator, IT-Support und Cloud (Azure & AWS) in Paderborn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#070b16; --bg2:#0c1324; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
-  --tx:#e8edf7; --mut:#93a0b8; --az:#3b9cff; --aws:#ff9f1c; --ok:#38d39f; --vio:#8b7bff;
-  --r:18px;
-}
+:root{--navy:#06162d;--navy2:#0a2244;--blue:#1f8bff;--sky:#4fb3ff;--ink:#0d1b2e;--mut:#55657a;--line:#dfe6f0;--bg:#f4f7fb;--orange:#ff9900}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.6 Ubuntu,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
-.wrap{width:min(1120px,92vw);margin:0 auto}
-[data-en]{display:none}
-html[lang=en] [data-de]{display:none}
-html[lang=en] [data-en]{display:revert}
+html[lang=de] [data-en],html[lang=en] [data-de]{display:none!important}
+.wrap{width:min(1320px,92vw);margin:0 auto}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.6);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:Sora;font-weight:800;letter-spacing:.5px}
-.logo b{color:var(--az)}
-.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
-.links a:hover{color:var(--tx)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.lang button{all:unset;cursor:pointer;font:600 12px Inter;padding:6px 12px;border-radius:999px;color:var(--mut)}
-.lang button.on{background:var(--az);color:#fff}
-@media(max-width:820px){.links{display:none}}
+nav{position:sticky;top:0;z-index:50;background:rgba(6,22,45,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(79,179,255,.15)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand svg{width:44px;height:44px;color:var(--sky);filter:drop-shadow(0 0 8px rgba(79,179,255,.6))}
+.brand b{display:block;font-size:19px;line-height:1.1}
+.brand small{display:block;font-size:13px;color:#9fb6d3}
+.links{display:flex;gap:6px;margin-left:auto}
+.links a{color:#d5e2f2;font-size:14.5px;padding:8px 13px;border-radius:7px;transition:.2s}
+.links a:hover,.links a.on{background:var(--blue);color:#fff}
+.lang{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:6px 12px}
+.lang button{all:unset;cursor:pointer;font-weight:500;color:#8ea6c4}
+.lang button.on{color:#fff}
+.lang svg{width:18px;height:18px}
 
 /* hero */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
-#globe{position:absolute;inset:0;z-index:0}
-.glow{position:absolute;width:640px;height:640px;border-radius:50%;filter:blur(120px);opacity:.28;z-index:0;pointer-events:none}
-.g1{background:var(--az);top:-160px;right:-120px}.g2{background:var(--vio);bottom:-260px;left:-200px;opacity:.18}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;margin-bottom:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(56,211,159,.18);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(56,211,159,0)}}
-h1{font-size:clamp(42px,6.4vw,76px);font-weight:800;letter-spacing:-1.5px}
-h1 span{background:linear-gradient(100deg,var(--az),var(--vio) 55%,var(--aws));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:clamp(18px,2.2vw,22px);color:var(--mut);margin:16px 0 26px;font-weight:500}
-.lead{max-width:560px;color:#c3cbdb}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s}
-.btn.p{background:var(--az);color:#fff;box-shadow:0 10px 30px -10px var(--az)}
-.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px var(--az)}
-.btn.s{border:1px solid var(--line);background:var(--card)}
-.btn.s:hover{border-color:rgba(255,255,255,.25)}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.mini{font:600 12px Inter;padding:6px 11px;border-radius:8px;border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:.2s;background:transparent}
-.mini:hover{color:#fff;border-color:var(--az)}
-.mini.aws:hover{border-color:var(--aws)}
-
-.photo-3d{perspective:1100px;justify-self:center}
-.photo{position:relative;width:min(360px,74vw);aspect-ratio:1/1.1;border-radius:28px;transform-style:preserve-3d;transition:transform .15s ease-out}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.photo::before{content:"";position:absolute;inset:-2px;border-radius:30px;background:linear-gradient(140deg,var(--az),transparent 40%,transparent 60%,var(--aws));z-index:-1;transform:translateZ(-1px)}
-.float{position:absolute;transform:translateZ(60px);background:rgba(12,19,36,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.f1{top:8%;left:-14%}.f2{bottom:12%;right:-12%}.f3{bottom:-5%;left:6%}
-.f1 i,.f2 i,.f3 i{font-style:normal;font-size:16px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:50px}.photo-3d{order:-1}.f1{left:-4%}.f2{right:-4%}}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 75% 40%,rgba(31,139,255,.28),transparent 60%),linear-gradient(115deg,#06162d 0%,#0a2448 55%,#06162d 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(79,179,255,.06) 46px 48px),
+  radial-gradient(2px 2px at 20% 30%,rgba(79,179,255,.7),transparent),radial-gradient(2px 2px at 88% 22%,rgba(79,179,255,.6),transparent),radial-gradient(2px 2px at 94% 70%,rgba(79,179,255,.6),transparent);
+  mask:linear-gradient(90deg,transparent,#000 60%);opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr .8fr;align-items:stretch;min-height:min(660px,84vh)}
+.htext{align-self:center;padding:60px 0;z-index:2}
+.htext .hi{font-size:clamp(24px,2vw,32px);font-weight:500}
+.htext h1{font-size:clamp(48px,5vw,84px);line-height:1.02;font-weight:700;letter-spacing:-1px;margin:2px 0 10px}
+.htext .role{font-size:clamp(24px,2vw,34px);font-weight:700;color:var(--sky)}
+.htext .tags{font-size:clamp(16px,1.3vw,21px);margin:10px 0 18px;color:#e4eefa}
+.htext p{color:#c9d7ea;max-width:520px;font-size:15.5px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:500;font-size:15.5px;transition:.2s}
+.btn svg{width:20px;height:20px}
+.btn.p{background:linear-gradient(180deg,#2fa0ff,#1677e8);color:#fff;box-shadow:0 10px 28px -10px rgba(31,139,255,.9)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.o{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.08)}
+.soc{display:flex;gap:22px;align-items:center}
+.soc a{color:var(--sky);transition:.2s}.soc a:hover{color:#fff;transform:translateY(-2px)}
+.soc svg{width:30px;height:30px;fill:currentColor}
+.photo{position:relative;display:flex;align-items:flex-end;justify-content:center;margin:0 -4vw}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%)}
+.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,#08203f,transparent);z-index:1}
+.hside{align-self:center;z-index:2;padding:40px 0}
+.cloud{width:220px;margin:0 auto 26px;text-align:center;color:#fff}
+.cloud svg{width:200px;height:140px;color:#8fd0ff;filter:drop-shadow(0 0 18px rgba(79,179,255,.9)) drop-shadow(0 0 40px rgba(31,139,255,.6))}
+.cloud span{display:block;margin-top:4px;font-weight:700;font-size:21px;line-height:1.15;text-shadow:0 0 14px rgba(79,179,255,.9)}
+.checks{list-style:none;display:grid;gap:9px;font-size:16.5px}
+.checks li{display:flex;align-items:center;gap:12px}
+.checks svg{width:22px;height:22px;flex:none}
 
 /* sections */
-section{padding:100px 0;position:relative}
-.eyebrow{font:600 13px Inter;letter-spacing:2.5px;text-transform:uppercase;color:var(--az);margin-bottom:12px}
-h2{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.6px;margin-bottom:14px}
-.sub{color:var(--mut);max-width:640px;margin-bottom:46px}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
+section{padding:64px 0}
+.h2{display:flex;align-items:center;gap:14px;font-size:clamp(28px,2.4vw,36px);font-weight:700;margin-bottom:28px}
+.h2 svg{width:34px;height:34px;color:var(--blue)}
+.dark{background:linear-gradient(180deg,#081c38,#0b2448);color:#fff}
+.dark .h2 svg{color:var(--sky)}
 
-/* cert cards */
-.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-@media(max-width:1000px){.certs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.certs{grid-template-columns:1fr}}
-.tilt{perspective:900px}
-.cert{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;height:100%;width:100%;padding:26px 22px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .12s ease-out,border-color .3s;position:relative;overflow:hidden}
-.cert::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),transparent 45%);opacity:0;transition:.3s;pointer-events:none}
-.cert:hover::after{opacity:1}
-.cert:hover{border-color:var(--c)}
-.cert:focus-visible{outline:2px solid var(--c)}
-.shield{width:58px;height:66px;transform:translateZ(40px);margin-bottom:22px}
-.code{font:800 26px Sora;color:var(--c);transform:translateZ(30px)}
-.cert h3{font-size:16px;font-weight:600;margin:6px 0 10px;transform:translateZ(20px)}
-.meta{font-size:13px;color:var(--mut);margin-top:auto}
-.open{display:flex;align-items:center;gap:6px;font:600 13px Inter;color:var(--c);margin-top:16px}
-.open svg{transition:.25s}.cert:hover .open svg{transform:translateX(4px)}
-.verify{margin-top:24px;font-size:14px;color:var(--mut)}
-.verify a{color:var(--az);border-bottom:1px solid rgba(59,156,255,.35)}
-
-/* timeline */
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--az),var(--vio),transparent)}
-.job{position:relative;margin-bottom:22px;padding:24px 26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.job::before{content:"";position:absolute;left:-32px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--az)}
-.job .when{font:600 13px Inter;color:var(--az)}
-.job h3{font-size:19px;margin:6px 0 2px}
-.job .org{color:var(--mut);font-size:14px;margin-bottom:10px}
-.job ul{list-style:none;color:#c3cbdb;font-size:15px}
-.job li{padding-left:18px;position:relative;margin:4px 0}
-.job li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:2px;background:var(--az);opacity:.7}
-.docbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 13px Inter;color:#fff;padding:8px 14px;border-radius:10px;background:rgba(59,156,255,.14);border:1px solid rgba(59,156,255,.4);transition:.2s}
-.docbtn:hover{background:rgba(59,156,255,.28)}
-
-/* edu + lang grid */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
-.panel{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.panel h3{font-size:20px;margin-bottom:6px}
-.panel .org{color:var(--mut);font-size:14px}
-.panel p{color:#c3cbdb;margin-top:12px;font-size:15px}
-.hl{display:inline-block;margin-top:14px;font:600 13px Inter;color:var(--ok);background:rgba(56,211,159,.1);border:1px solid rgba(56,211,159,.3);padding:6px 12px;border-radius:8px}
-.degrees{display:grid;gap:10px;margin-top:18px}
-.deg{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.2s}
-.deg:hover{border-color:var(--az);background:rgba(59,156,255,.08)}
-.deg:focus-visible{outline:2px solid var(--az)}
-.dy{font:700 13px Sora;color:var(--az);background:rgba(59,156,255,.12);padding:4px 9px;border-radius:7px}
-.dt{font-weight:600;font-size:15px}
-.dv{font:600 12px Inter;color:var(--az);white-space:nowrap}
-@media(max-width:520px){.deg{grid-template-columns:auto 1fr}.dv{grid-column:2}}
-.langs{display:grid;gap:14px;margin-top:6px}
-.lrow{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;font-size:15px}
-.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--az),var(--vio));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.lrow small{color:var(--mut);font-size:13px}
+/* about */
+.about{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.avatar{border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(6,22,45,.5);aspect-ratio:1}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(30px,2.6vw,40px);margin-bottom:10px}
+.about p{color:#33445a;max-width:820px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);gap:18px 0;margin-top:22px;justify-content:start}
+.fact{display:flex;align-items:center;gap:12px;padding:0 26px;border-left:1px solid var(--line)}
+.fact:first-child{padding-left:0;border:0}
+.fact svg{width:32px;height:32px;color:var(--blue);flex:none}
+.fact b{display:block;font-size:14.5px}
+.fact small{color:var(--mut);font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.feat{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 8px 20px -16px rgba(6,22,45,.4);transition:.2s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(31,139,255,.5)}
+.feat svg{width:40px;height:40px;color:var(--blue);flex:none}
+.feat b{display:block;font-size:16px}
+.feat small{color:var(--mut);font-size:13.5px;line-height:1.4;display:block;margin-top:2px}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:900px){.skills{grid-template-columns:1fr}}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tag{font-size:13px;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cdd5e4}
-.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:14px;background:rgba(59,156,255,.12)}
+.skills{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:118px;padding:16px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(79,179,255,.22);font-size:14px;line-height:1.25;transition:.2s}
+.sk:hover{border-color:var(--sky);background:rgba(79,179,255,.08);transform:translateY(-3px)}
+.sk svg{width:38px;height:38px;color:var(--sky)}
+.sk small{color:#9fb6d3;font-size:12px}
 
-/* projects */
-.proj{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:820px){.proj{grid-template-columns:1fr}}
-.proj .panel{position:relative;overflow:hidden}
-.proj .panel .yr{position:absolute;right:22px;top:20px;font:700 13px Sora;color:var(--mut)}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cert{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:10px;padding:18px 16px 16px;transition:.2s;box-shadow:0 8px 20px -16px rgba(6,22,45,.4)}
+.cert:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px var(--c)}
+.cert:focus-visible{outline:2px solid var(--blue)}
+.issuer{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:#3b4a5e}
+.issuer i{width:18px;height:18px;border-radius:4px;background:var(--c);display:inline-block}
+.cert .nm{font-size:14px;line-height:1.35;color:#2a3a4f;min-height:57px}
+.cert .code{font-weight:700;font-size:17px;color:var(--c2,var(--c))}
+.cert .go{font-size:12.5px;color:var(--mut);margin-top:2px}
+.cert:hover .go{color:var(--blue)}
+.note{margin-top:16px;color:var(--mut);font-size:14px}
+.note a{color:var(--blue)}
 
-/* contact */
-#kontakt .box{padding:56px 44px;border-radius:26px;background:linear-gradient(140deg,rgba(59,156,255,.16),rgba(139,123,255,.1) 50%,rgba(255,159,28,.08));border:1px solid var(--line);text-align:center}
-.clist{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.clist a,.clist span{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:12px;background:rgba(7,11,22,.55);border:1px solid var(--line);font-weight:500;font-size:15px}
-.clist a:hover{border-color:var(--az)}
-footer{padding:36px 0 50px;text-align:center;color:var(--mut);font-size:13px}
+/* experience + education */
+.two{display:grid;grid-template-columns:1.1fr 1px .9fr;gap:44px}
+.vline{background:var(--line)}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:10px;width:2px;background:#c9d6e6}
+.it{position:relative;margin-bottom:20px}
+.it::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #dcebff}
+.it b{display:block;font-size:16.5px}
+.it .org{font-size:14.5px;color:#33445a}
+.it .when{font-size:14px;color:var(--mut)}
+.it ul{margin:6px 0 0 18px;color:#44546a;font-size:14.5px}
+.doc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;margin:9px 8px 0 0;padding:6px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--blue);background:#e8f2ff;border:1px solid #c5ddff;transition:.2s}
+.doc:hover{background:var(--blue);color:#fff}
+.doc svg{width:15px;height:15px}
+.edu{display:flex;gap:16px;margin-bottom:22px}
+.edu>svg{width:30px;height:30px;color:var(--blue);flex:none;margin-top:2px}
+.edu b{display:block;font-size:16.5px}
+.edu span{display:block;font-size:14.5px;color:#33445a}
+.edu .badge span,.edu .doc span{display:inline;font-size:inherit;color:inherit}
+.badge{display:inline-block;margin-top:8px;font-size:13px;color:#11845b;background:#e3f7ee;border:1px solid #b6e8d2;padding:3px 10px;border-radius:6px}
+.langs{display:flex;flex-wrap:wrap;gap:10px}
+.lg{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:0 6px 14px -12px rgba(6,22,45,.4)}
+.lg .fl{font-size:22px;line-height:1}
+.lg b{display:block;font-size:14.5px}
+.lg small{color:var(--mut);font-size:12.5px}
+button.lg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #c5ddff;border-radius:10px;padding:10px 14px}
+button.lg:hover{border-color:var(--blue)}
+
+/* contact + footer */
+.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cc{display:flex;align-items:center;gap:14px;padding:18px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(79,179,255,.22);transition:.2s}
+a.cc:hover{border-color:var(--sky);background:rgba(79,179,255,.08)}
+.cc svg{width:30px;height:30px;color:var(--sky);flex:none}
+.cc small{display:block;color:#9fb6d3;font-size:13px}
+.cc span{font-weight:500;word-break:break-word}
+footer{background:var(--navy);color:#fff;border-top:1px solid rgba(79,179,255,.15)}
+footer .wrap{display:flex;align-items:center;gap:30px;min-height:96px;flex-wrap:wrap;padding:18px 0}
+footer .links{margin-left:auto}
+footer .copy{width:100%;text-align:center;color:#7f96b4;font-size:13px;padding-bottom:4px}
 
 /* modal */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,14,.82);backdrop-filter:blur(10px)}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,22,.86);backdrop-filter:blur(8px)}
 .modal.on{display:flex;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
-.mbox{width:min(1000px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes pop{from{transform:perspective(900px) rotateX(12deg) scale(.92);opacity:0}}
+.mbox{width:min(1000px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .mhead h3{font-size:16px}
-.mhead small{color:var(--mut);display:block;font:500 13px Inter;margin-top:2px}
-.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);flex:none}
-.x:hover{background:rgba(255,255,255,.08)}
-.mbody{overflow:auto;background:#0a0f1c;padding:18px;display:flex;justify-content:center}
-.mbody img{max-height:72vh;width:auto;border-radius:8px;cursor:zoom-in;box-shadow:0 20px 50px -20px #000}
+.mhead small{color:var(--mut);display:block;font-size:13px;margin-top:2px}
+.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);flex:none}
+.x:hover{background:var(--bg)}
+.mbody{overflow:auto;background:#eef2f7;padding:18px;display:flex;justify-content:center}
+.mbody img{max-height:72vh;width:auto;max-width:100%;border-radius:6px;cursor:zoom-in;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
 .mbody.zoom img{max-height:none;width:100%;cursor:zoom-out}
 .mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .pager{display:flex;align-items:center;gap:8px;color:var(--mut)}
-.pager button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
+.pager button{all:unset;cursor:pointer;padding:5px 12px;border-radius:6px;border:1px solid var(--line)}
 .pager button:disabled{opacity:.3;cursor:default}
-.mfoot a{color:var(--az);font-weight:600}
+.mfoot a{color:var(--blue);font-weight:500}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1200px){.certs{grid-template-columns:repeat(3,1fr)}.feats{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,auto)}.fact:nth-child(3){padding-left:0;border:0}}
+.photo img{z-index:0}.htext,.hside{position:relative;z-index:2}
+@media(max-width:1050px){.skills{grid-template-columns:repeat(3,1fr)}.links{display:none}.hero .wrap{grid-template-columns:1fr 1fr}.hside{grid-column:1/-1;padding-top:0}.cloud{display:none}.checks{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  nav .wrap{height:62px}.brand small{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .photo{order:-1;height:400px;margin:0 -4vw}.skills{grid-template-columns:repeat(2,1fr)}
+  .htext{padding:10px 0 20px}
+  .checks{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}.avatar{width:180px}
+  .facts{grid-template-columns:1fr}.fact{padding:0;border:0}
+  .feats,.certs,.contact{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}.vline{display:none}
+  section{padding:48px 0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#hero">AHMAD<b>.</b>MOSIS</a>
+  <a class="brand" href="#home">
+    <svg class="ic" viewBox="0 0 48 48"><path d="M14 36a9 9 0 0 1-1.4-17.9A12 12 0 0 1 35.6 16 9.5 9.5 0 0 1 35 36Z"/></svg>
+    <div><b>Ahmad Mosis</b><small data-de>IT-Systemadministrator · Cloud</small><small data-en>IT System Administrator · Cloud</small></div>
+  </a>
   <div class="links">
-    <a href="#zertifikate"><span data-de>Zertifikate</span><span data-en>Certifications</span></a>
-    <a href="#erfahrung"><span data-de>Erfahrung</span><span data-en>Experience</span></a>
-    <a href="#bildung"><span data-de>Bildung</span><span data-en>Education</span></a>
+    <a href="#home" class="on">Home</a>
+    <a href="#about"><span data-de>Über mich</span><span data-en>About</span></a>
+    <a href="#experience"><span data-de>Erfahrung</span><span data-en>Experience</span></a>
     <a href="#skills">Skills</a>
-    <a href="#kontakt"><span data-de>Kontakt</span><span data-en>Contact</span></a>
+    <a href="#certs"><span data-de>Zertifikate</span><span data-en>Certifications</span></a>
+    <a href="#experience"><span data-de>Ausbildung</span><span data-en>Education</span></a>
+    <a href="#contact"><span data-de>Kontakt</span><span data-en>Contact</span></a>
   </div>
-  <div class="lang" role="group" aria-label="Sprache / Language">
-    <button id="bde" class="on" onclick="setLang('de')">DE</button>
-    <button id="ben" onclick="setLang('en')">EN</button>
-  </div>
+  <div class="lang"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+    <button id="ben" onclick="setLang('en')">EN</button>|<button id="bde" onclick="setLang('de')">DE</button></div>
 </div></nav>
 
-<header id="hero">
-  <canvas id="globe" aria-hidden="true"></canvas>
-  <div class="glow g1"></div><div class="glow g2"></div>
-  <div class="wrap hero-grid">
+<header class="hero" id="home"><div class="wrap">
+  <div class="htext">
+    <div class="hi"><span data-de>Hallo, ich bin</span><span data-en>Hello, I'm</span></div>
+    <h1>Ahmad Mosis</h1>
+    <div class="role"><span data-de>IT-Systemadministrator · Cloud</span><span data-en>IT System Administrator · Cloud</span></div>
+    <div class="tags">Cloud · <span data-de>Infrastruktur</span><span data-en>Infrastructure</span> · Support · <span data-de>Automatisierung</span><span data-en>Automation</span></div>
+    <p><span data-de>Computer Engineer mit von der ZAB bewertetem Hochschulabschluss, vier Cloud-Zertifizierungen bei Microsoft und AWS und Praxis mit Windows Server, Active Directory und VMware.</span><span data-en>Computer engineer with a ZAB-evaluated university degree, four cloud certifications from Microsoft and AWS, and hands-on practice with Windows Server, Active Directory and VMware.</span></p>
+    <div class="cta">
+      <a class="btn p" href="#certs"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg><span data-de>Zertifikate ansehen</span><span data-en>View certificates</span></a>
+      <a class="btn o" href="#contact"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span data-de>Kontakt aufnehmen</span><span data-en>Contact me</span></a>
+    </div>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/ahmad-mosis-352b9bb6/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      <a href="https://github.com/ahmadmosis" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 0 0-3.3 20.47c.52.1.72-.23.72-.5v-1.8c-2.93.64-3.55-1.4-3.55-1.4-.48-1.22-1.17-1.54-1.17-1.54-.96-.66.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.66-1.4-2.34-.27-4.8-1.17-4.8-5.2 0-1.15.41-2.09 1.08-2.83-.1-.27-.47-1.34.1-2.79 0 0 .89-.28 2.9 1.08a10 10 0 0 1 5.27 0c2.01-1.36 2.9-1.08 2.9-1.08.57 1.45.21 2.52.1 2.79.68.74 1.08 1.68 1.08 2.83 0 4.04-2.46 4.93-4.8 5.19.38.33.71.97.71 1.96v2.9c0 .28.19.6.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg></a>
+      <a href="https://www.credly.com/users/ahmad-mosis" target="_blank" rel="noopener" aria-label="Credly"><svg viewBox="0 0 24 24"><path d="M12 1.5 14.7 4l3.6-.4.9 3.5 3.2 1.8-1.3 3.4 1.3 3.4-3.2 1.8-.9 3.5-3.6-.4L12 22.5 9.3 20l-3.6.4-.9-3.5-3.2-1.8L2.9 11.7 1.6 8.3l3.2-1.8.9-3.5 3.6.4Zm-1.2 13.9 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4Z"/></svg></a>
+      <a href="mailto:ahmadclh@gmail.com" aria-label="E-Mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.3V17h16V7.3l-8 5.2Zm1.4-.3L12 11.3 18.6 7Z"/></svg></a>
+    </div>
+  </div>
+  <div class="photo"><img src="portrait.jpg" alt="Ahmad Mosis"></div>
+  <div class="hside">
+    <div class="cloud"><svg class="ic" viewBox="0 0 100 70"><path d="M26 62a18 18 0 0 1-2.8-35.8A24 24 0 0 1 70 22a19 19 0 0 1-1 40Z" stroke-width="3"/><path d="M42 50V30m-7 7 7-7 7 7M58 30v20m-7-7 7 7 7-7" stroke-width="3.5"/></svg>
+      <span>Cloud<br>Administration</span></div>
+    <ul class="checks">
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Microsoft Azure</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Amazon Web Services</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Windows Server</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Active Directory</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span data-de>Virtualisierung (VMware)</span><span data-en>Virtualisation (VMware)</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>1st / 2nd Level Support</li>
+    </ul>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="about reveal">
+    <div class="avatar"><img src="avatar.jpg" alt="Ahmad Mosis"></div>
     <div>
-      <div class="pill"><span class="dot"></span>
-        <span data-de>Offen für neue Aufgaben · Paderborn & Remote</span>
-        <span data-en>Open to new roles · Paderborn & remote</span>
-      </div>
-      <h1>Ahmad <span>Mosis</span></h1>
-      <p class="role">
-        <span data-de>IT-Systemadministrator · IT-Support · Cloud (Azure & AWS)</span>
-        <span data-en>IT System Administrator · IT Support · Cloud (Azure & AWS)</span>
-      </p>
-      <p class="lead">
-        <span data-de>Computer Engineer mit von der ZAB bewertetem Hochschulabschluss, vier Cloud-Zertifizierungen und Praxis mit Windows Server, Active Directory und VMware. Ich suche den Einstieg in ein IT-Team, in dem ich Verantwortung übernehme und weiter dazulerne.</span>
-        <span data-en>Computer engineer with a ZAB-evaluated university degree, four cloud certifications and hands-on practice with Windows Server, Active Directory and VMware. Looking for an IT team where I can take ownership and keep growing.</span>
-      </p>
-      <div class="cta">
-        <a class="btn p" href="#kontakt"><span data-de>Kontakt aufnehmen</span><span data-en>Get in touch</span> →</a>
-        <a class="btn s" href="#zertifikate"><span data-de>Zertifikate ansehen</span><span data-en>View certificates</span></a>
-      </div>
-      <div class="badges">
-        <button class="mini" onclick="openDoc('az104')">AZ-104</button>
-        <button class="mini" onclick="openDoc('az305')">AZ-305</button>
-        <button class="mini aws" onclick="openDoc('saa')">SAA-C03</button>
-        <button class="mini aws" onclick="openDoc('clf')">CLF-C02</button>
-        <button class="mini" onclick="openDoc('b2')">Deutsch B2</button>
-      </div>
-    </div>
-    <div class="photo-3d">
-      <div class="photo" id="photo">
-        <img src="photo.jpg" alt="Ahmad Mosis">
-        <div class="float f1"><i>☁️</i> Azure · AWS</div>
-        <div class="float f2"><i>🎓</i> <span data-de>ZAB-bewertet</span><span data-en>ZAB-evaluated</span></div>
-        <div class="float f3"><i>🗣️</i> <span data-de>5 Sprachen</span><span data-en>5 languages</span></div>
+      <h2><span data-de>Über mich</span><span data-en>About me</span></h2>
+      <p><span data-de>Ich bin Computer Engineer mit Praxis in Windows-Administration, Active Directory und VMware. Heute leite ich als Betriebsleiter einen Betrieb mit 16 Mitarbeitenden und baue mir die Tools dafür selbst. Jetzt suche ich den Einstieg in ein IT-Team als IT-Systemadministrator oder Cloud-Administrator, in dem ich Verantwortung übernehme und weiter dazulerne.</span><span data-en>I'm a computer engineer with hands-on practice in Windows administration, Active Directory and VMware. Today I run operations for a team of 16 and build the tools for it myself. Now I'm looking to join an IT team as a system or cloud administrator, take ownership and keep learning.</span></p>
+      <div class="facts">
+        <div class="fact"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b><span data-de>Standort</span><span data-en>Location</span></b><small>Paderborn, <span data-de>Deutschland</span><span data-en>Germany</span></small></div></div>
+        <div class="fact"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><div><b><span data-de>Verfügbarkeit</span><span data-en>Availability</span></b><small><span data-de>Vollzeit · vor Ort & Remote</span><span data-en>Full-time · on-site & remote</span></small></div></div>
+        <div class="fact"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><div><b><span data-de>Sprachen</span><span data-en>Languages</span></b><small>AR, DE, EN, RU, UK</small></div></div>
+        <div class="fact"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><div><b>E-Mail</b><small><a href="mailto:ahmadclh@gmail.com">ahmadclh@gmail.com</a></small></div></div>
       </div>
     </div>
   </div>
-</header>
-
-<section id="zertifikate"><div class="wrap">
-  <p class="eyebrow reveal"><span data-de>Zertifizierungen</span><span data-en>Certifications</span></p>
-  <h2 class="reveal"><span data-de>Geprüft bei Microsoft und AWS</span><span data-en>Certified by Microsoft and AWS</span></h2>
-  <p class="sub reveal"><span data-de>Klicken Sie auf eine Karte, um das Original-Zertifikat zu sehen.</span><span data-en>Click a card to view the original certificate.</span></p>
-  <div class="certs">
-    <div class="tilt reveal"><button class="cert" style="--c:var(--az)" onclick="openDoc('az104')">
-      <svg class="shield" viewBox="0 0 58 66"><path d="M29 2 54 12v20c0 16-11 27-25 32C15 59 4 48 4 32V12Z" fill="#0f2a52" stroke="#3b9cff" stroke-width="2.5"/><text x="29" y="40" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="13">★★</text></svg>
-      <div class="code">AZ-104</div>
-      <h3>Azure Administrator Associate</h3>
-      <div class="meta"><span data-de>Microsoft · erworben 09/2025</span><span data-en>Microsoft · earned 09/2025</span></div>
-      <div class="open"><span data-de>Zertifikat öffnen</span><span data-en>Open certificate</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
-    </button></div>
-    <div class="tilt reveal"><button class="cert" style="--c:var(--vio)" onclick="openDoc('az305')">
-      <svg class="shield" viewBox="0 0 58 66"><path d="M29 2 54 12v20c0 16-11 27-25 32C15 59 4 48 4 32V12Z" fill="#1d1a4d" stroke="#8b7bff" stroke-width="2.5"/><text x="29" y="40" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="12">★★★</text></svg>
-      <div class="code">AZ-305</div>
-      <h3>Azure Solutions Architect Expert</h3>
-      <div class="meta"><span data-de>Microsoft · erworben 09/2025</span><span data-en>Microsoft · earned 09/2025</span></div>
-      <div class="open"><span data-de>Zertifikat öffnen</span><span data-en>Open certificate</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
-    </button></div>
-    <div class="tilt reveal"><button class="cert" style="--c:var(--aws)" onclick="openDoc('saa')">
-      <svg class="shield" viewBox="0 0 58 66"><path d="M29 2 54 12v20c0 16-11 27-25 32C15 59 4 48 4 32V12Z" fill="#3a2410" stroke="#ff9f1c" stroke-width="2.5"/><text x="29" y="39" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="11">AWS</text></svg>
-      <div class="code">SAA-C03</div>
-      <h3>AWS Solutions Architect – Associate</h3>
-      <div class="meta"><span data-de>Amazon Web Services · 03/2026 – 03/2029</span><span data-en>Amazon Web Services · 03/2026 – 03/2029</span></div>
-      <div class="open"><span data-de>Zertifikat öffnen</span><span data-en>Open certificate</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
-    </button></div>
-    <div class="tilt reveal"><button class="cert" style="--c:var(--aws)" onclick="openDoc('clf')">
-      <svg class="shield" viewBox="0 0 58 66"><path d="M29 2 54 12v20c0 16-11 27-25 32C15 59 4 48 4 32V12Z" fill="#3a2410" stroke="#ff9f1c" stroke-width="2.5"/><text x="29" y="39" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="11">AWS</text></svg>
-      <div class="code">CLF-C02</div>
-      <h3>AWS Certified Cloud Practitioner</h3>
-      <div class="meta"><span data-de>Amazon Web Services · 03/2026 – 03/2029</span><span data-en>Amazon Web Services · 03/2026 – 03/2029</span></div>
-      <div class="open"><span data-de>Zertifikat öffnen</span><span data-en>Open certificate</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
-    </button></div>
+  <div class="feats">
+    <div class="feat reveal"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8Z"/></svg><div><b>Cloud · Azure & AWS</b><small><span data-de>Compute, Netzwerk, Storage, RBAC, IAM</span><span data-en>Compute, networking, storage, RBAC, IAM</span></small></div></div>
+    <div class="feat reveal"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b><span data-de>Systemadministration</span><span data-en>System administration</span></b><small>Windows Server, AD, DNS, <span data-de>Gruppenrichtlinien</span><span data-en>Group Policy</span></small></div></div>
+    <div class="feat reveal"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5"/></svg><div><b><span data-de>Virtualisierung</span><span data-en>Virtualisation</span></b><small><span data-de>VMware, Benutzer- und Rechteverwaltung</span><span data-en>VMware, user and permission management</span></small></div></div>
+    <div class="feat reveal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><div><b>IT Operations</b><small><span data-de>Support, Störungsanalyse, Automatisierung</span><span data-en>Support, troubleshooting, automation</span></small></div></div>
   </div>
-  <p class="verify reveal"><span data-de>Alle Badges sind öffentlich überprüfbar auf</span><span data-en>All badges can be verified publicly on</span> <a href="https://www.credly.com/users/ahmad-mosis" target="_blank" rel="noopener">Credly ↗</a></p>
 </div></section>
 
-<section id="erfahrung"><div class="wrap">
-  <p class="eyebrow reveal"><span data-de>Berufserfahrung</span><span data-en>Experience</span></p>
-  <h2 class="reveal"><span data-de>Mein Weg bisher</span><span data-en>My path so far</span></h2>
-  <p class="sub reveal"><span data-de>IT-Erfahrung im Ausland, danach Verantwortung in Deutschland – im Betrieb, im Team und mit Menschen.</span><span data-en>IT experience abroad, then responsibility in Germany – in operations, in teams and with people.</span></p>
-  <div class="tl">
-    <div class="job reveal">
-      <div class="when"><span data-de>07/2026 – heute</span><span data-en>07/2026 – present</span></div>
-      <h3><span data-de>Betriebsleiter</span><span data-en>Operations Manager</span></h3>
-      <div class="org">VIP Partner Business GmbH · Paderborn · <span data-de>Personenbeförderung</span><span data-en>passenger transport</span></div>
-      <ul>
-        <li><span data-de>Leitung des operativen Betriebs: 10 Fahrzeuge, 16 Mitarbeitende im Schichtbetrieb</span><span data-en>Running daily operations: 10 vehicles, 16 staff in shifts</span></li>
-        <li><span data-de>Schicht- und Einsatzplanung, Arbeitszeitdokumentation, Kassenbuch und Abrechnung</span><span data-en>Shift planning, time tracking, cash book and billing</span></li>
-        <li><span data-de>Digitalisierung der internen Abläufe: Web-App für die Dienstplanung, automatisierte Belegerfassung in Google Sheets</span><span data-en>Digitised internal processes: web app for shift planning, automated receipt capture in Google Sheets</span></li>
-      </ul>
+<section class="dark" id="skills"><div class="wrap">
+  <h2 class="h2 reveal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span data-de>Technische Skills</span><span data-en>Technical skills</span></h2>
+  <div class="skills reveal">
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M10 3 3 20h6l1.5-4M13 3l8 17h-9l3-5.5"/></svg>Microsoft Azure</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M7 16a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18 9a3.5 3.5 0 0 1-1 7Z"/><path d="M5 19.5c4 1.5 10 1.5 14-1"/></svg>AWS</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3ZM12 4.3 21 3v8.5h-9ZM3 12.5h7.5v7L3 18.5ZM12 12.5h9V21l-9-1.3Z"/></svg>Windows Server</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/></svg>Active Directory</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>VMware</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M11 7.3 7 15.8M13 7.3l4 8.5M8.5 18h7"/></svg><span><span data-de>Netzwerk</span><span data-en>Networking</span><br><small>DNS · TCP/IP</small></span></div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5V6Z"/><path d="M9 12h6M12 9v6"/></svg><span>RBAC · IAM<br><small><span data-de>Rechteverwaltung</span><span data-en>Permissions</span></small></span></div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/></svg><span>IT-Support<br><small>1st / 2nd Level</small></span></div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-11 5"/></svg>Git & GitHub</div>
+    <div class="sk"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6Z"/></svg><span><span data-de>Automatisierung</span><span data-en>Automation</span><br><small>Web-Apps · Google Sheets</small></span></div>
+  </div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <h2 class="h2 reveal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg><span data-de>Zertifizierungen</span><span data-en>Certifications</span></h2>
+  <div class="certs reveal">
+    <button class="cert" style="--c:#0078d4" onclick="openDoc('az104')"><div class="issuer"><i></i>Microsoft</div><div class="nm">Microsoft Certified: Azure Administrator Associate</div><div class="code">AZ-104</div><div class="go"><span data-de>Zertifikat ansehen →</span><span data-en>View certificate →</span></div></button>
+    <button class="cert" style="--c:#0078d4" onclick="openDoc('az305')"><div class="issuer"><i></i>Microsoft</div><div class="nm">Microsoft Certified: Azure Solutions Architect Expert</div><div class="code">AZ-305</div><div class="go"><span data-de>Zertifikat ansehen →</span><span data-en>View certificate →</span></div></button>
+    <button class="cert" style="--c:var(--orange);--c2:#c46f00" onclick="openDoc('clf')"><div class="issuer"><i></i>AWS</div><div class="nm">AWS Certified Cloud Practitioner</div><div class="code">CLF-C02</div><div class="go"><span data-de>Zertifikat ansehen →</span><span data-en>View certificate →</span></div></button>
+    <button class="cert" style="--c:var(--orange);--c2:#c46f00" onclick="openDoc('saa')"><div class="issuer"><i></i>AWS</div><div class="nm">AWS Certified Solutions Architect – Associate</div><div class="code">SAA-C03</div><div class="go"><span data-de>Zertifikat ansehen →</span><span data-en>View certificate →</span></div></button>
+    <button class="cert" style="--c:#1a9e6b" onclick="openDoc('b2')"><div class="issuer"><i></i>telc</div><div class="nm"><span data-de>Deutsch B2 · 224 von 300 Punkten</span><span data-en>German B2 · 224 of 300 points</span></div><div class="code">Deutsch B2</div><div class="go"><span data-de>Zertifikat ansehen →</span><span data-en>View certificate →</span></div></button>
+    <button class="cert" style="--c:#6a5acd" onclick="openDoc('zab')"><div class="issuer"><i></i>ZAB · KMK</div><div class="nm"><span data-de>Zeugnisbewertung des ausländischen Hochschulabschlusses</span><span data-en>Evaluation of the foreign university degree</span></div><div class="code">ZAB 2020</div><div class="go"><span data-de>Bewertung ansehen →</span><span data-en>View evaluation →</span></div></button>
+  </div>
+  <p class="note reveal"><span data-de>Die Cloud-Badges sind öffentlich überprüfbar auf</span><span data-en>The cloud badges can be verified publicly on</span> <a href="https://www.credly.com/users/ahmad-mosis" target="_blank" rel="noopener">Credly ↗</a></p>
+</div></section>
+
+<section id="experience" style="background:#fff"><div class="wrap two">
+  <div class="reveal">
+    <h2 class="h2"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span data-de>Berufserfahrung</span><span data-en>Work experience</span></h2>
+    <div class="tl">
+      <div class="it"><b><span data-de>Betriebsleiter</span><span data-en>Operations Manager</span> – VIP Partner Business GmbH</b><div class="org">Paderborn · <span data-de>Personenbeförderung</span><span data-en>passenger transport</span></div><div class="when"><span data-de>07/2026 – heute</span><span data-en>07/2026 – present</span></div>
+        <ul><li><span data-de>Leitung von 10 Fahrzeugen und 16 Mitarbeitenden im Schichtbetrieb</span><span data-en>Running 10 vehicles and 16 staff in shifts</span></li><li><span data-de>Eigene Tools: Dienstplan-Web-App, automatische Belegerfassung</span><span data-en>Own tools: shift-planning web app, automated receipt capture</span></li></ul></div>
+      <div class="it"><b><span data-de>Sprachmittler (nebenberuflich)</span><span data-en>Community Interpreter (part-time)</span></b><div class="org">Stadt Paderborn · Diakonie Paderborn-Höxter</div><div class="when"><span data-de>seit 03/2022</span><span data-en>since 03/2022</span></div></div>
+      <div class="it"><b><span data-de>Betreuer in der Flüchtlingshilfe</span><span data-en>Refugee Support Worker</span> – Johanniter-Unfall-Hilfe e. V.</b><div class="org">Paderborn & Gütersloh</div><div class="when">01/2023 – 12/2025</div></div>
+      <div class="it"><b>Amazon – <span data-de>Paketzusteller</span><span data-en>Parcel Delivery</span></b><div class="org">Paderborn</div><div class="when">10/2020 – 03/2022</div></div>
+      <div class="it"><b>Diebold Nixdorf – <span data-de>Montage von Kassensystemen</span><span data-en>Checkout System Assembly</span></b><div class="org">Paderborn</div><div class="when">01/2020 – 08/2020</div></div>
+      <div class="it"><b>Giant Eagle – Assistant IT Administrator</b><div class="org">Pittsburgh, USA</div><div class="when">11/2016 – 03/2017</div>
+        <ul><li><span data-de>Support für PCs, Drucker, Scanner und Kassensysteme, Benutzerkonten</span><span data-en>Support for PCs, printers, scanners and POS systems, user accounts</span></li></ul></div>
+      <div class="it"><b>Emirates Technical & Thermal Systems – Site Engineer</b><div class="org">Abu Dhabi, <span data-de>VAE</span><span data-en>UAE</span></div><div class="when">04/2014 – 10/2016</div>
+        <ul><li><span data-de>Windows-Server, Active Directory, VMware, 1st/2nd-Level-Support</span><span data-en>Windows servers, Active Directory, VMware, 1st/2nd level support</span></li></ul>
+        <button class="doc" onclick="openDoc('etts')"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span data-de>Arbeitszeugnis ansehen</span><span data-en>View employment certificate</span></button></div>
     </div>
-    <div class="job reveal">
-      <div class="when"><span data-de>seit 03/2022 · nebenberuflich</span><span data-en>since 03/2022 · part-time</span></div>
-      <h3><span data-de>Sprachmittler</span><span data-en>Community Interpreter</span></h3>
-      <div class="org"><span data-de>Stadt Paderborn (Projekt „Sprachschlüssel“) · Diakonie Paderborn-Höxter</span><span data-en>City of Paderborn ("Sprachschlüssel" project) · Diakonie Paderborn-Höxter</span></div>
-    </div>
-    <div class="job reveal">
-      <div class="when">01/2023 – 12/2025</div>
-      <h3><span data-de>Betreuer in der Flüchtlingshilfe</span><span data-en>Refugee Support Worker</span></h3>
-      <div class="org">Johanniter-Unfall-Hilfe e. V. · Paderborn & Gütersloh</div>
-      <ul>
-        <li><span data-de>Betreuung und Beratung in Notunterkünften, Begleitung zu Behörden und Ärzten</span><span data-en>Support and advice in emergency shelters, accompanying people to authorities and doctors</span></li>
-        <li><span data-de>Erster Ansprechpartner im Schichtdienst, Vermittlung in vier Sprachen</span><span data-en>First point of contact on shift, interpreting in four languages</span></li>
-      </ul>
-    </div>
-    <div class="job reveal">
-      <div class="when">10/2020 – 03/2022</div>
-      <h3><span data-de>Paketzusteller</span><span data-en>Parcel Delivery Driver</span></h3>
-      <div class="org">Amazon · Paderborn</div>
-    </div>
-    <div class="job reveal">
-      <div class="when">01/2020 – 08/2020</div>
-      <h3><span data-de>Produktionsmitarbeiter · Montage von Kassensystemen</span><span data-en>Production Associate · Checkout System Assembly</span></h3>
-      <div class="org">Diebold Nixdorf · Paderborn</div>
-    </div>
-    <div class="job reveal">
-      <div class="when">2016 – 2017</div>
-      <h3>Assistant IT Administrator</h3>
-      <div class="org">Giant Eagle · USA · <span data-de>Supermarktkette</span><span data-en>supermarket chain</span></div>
-      <ul>
-        <li><span data-de>Technischer Support für Mitarbeitende im Markt: PCs, Drucker, Scanner und Kassensysteme</span><span data-en>Technical support for store staff: PCs, printers, scanners and point-of-sale systems</span></li>
-        <li><span data-de>Einrichtung von Arbeitsplätzen und Pflege von Benutzerkonten</span><span data-en>Set up workstations and maintained user accounts</span></li>
-        <li><span data-de>Erste Störungsanalyse vor Ort und Weitergabe komplexer Fälle an die zentrale IT</span><span data-en>First-line troubleshooting on site, escalating complex cases to central IT</span></li>
-      </ul>
-    </div>
-    <div class="job reveal">
-      <div class="when">04/2014 – 10/2016</div>
-      <h3>Site Engineer</h3>
-      <div class="org">Emirates Technical & Thermal Systems · Abu Dhabi, <span data-de>VAE</span><span data-en>UAE</span></div>
-      <ul>
-        <li><span data-de>Administration und Wartung von Windows-Servern, Clients und Netzwerkkomponenten</span><span data-en>Administered and maintained Windows servers, clients and network components</span></li>
-        <li><span data-de>Benutzer- und Berechtigungsverwaltung im Active Directory</span><span data-en>User and permission management in Active Directory</span></li>
-        <li><span data-de>Betrieb der VMware-Virtualisierung, 1st- und 2nd-Level-Support</span><span data-en>Ran the VMware virtualisation, 1st and 2nd level support</span></li>
-      </ul>
-      <button class="docbtn" onclick="openDoc('etts')">📄 <span data-de>Arbeitszeugnis ansehen</span><span data-en>View employment certificate</span></button>
+  </div>
+  <div class="vline"></div>
+  <div class="reveal">
+    <h2 class="h2"><svg class="ic" viewBox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span data-de>Ausbildung</span><span data-en>Education</span></h2>
+    <div class="edu"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><div>
+      <b><span data-de>Bachelor Computer Engineering</span><span data-en>Bachelor in Computer Engineering</span></b>
+      <span><span data-de>Fachingenieur Computersysteme und -netze</span><span data-en>Specialist in Computer Systems and Networks</span></span>
+      <span><span data-de>Nationale Technische Universität Saporischschja, Ukraine · 2007 – 2013</span><span data-en>Zaporizhzhia National Technical University, Ukraine · 2007 – 2013</span></span>
+      <span class="badge">✓ <span data-de>ZAB-bewertet · Diplome mit Apostille</span><span data-en>ZAB-evaluated · diplomas with apostille</span></span><br>
+      <button class="doc" onclick="openDoc('bachelor')"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Bachelor 2012</button>
+      <button class="doc" onclick="openDoc('specialist')"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span data-de>Fachingenieur 2013</span><span data-en>Specialist 2013</span></button>
+      <button class="doc" onclick="openDoc('zab')"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>ZAB</button>
+    </div></div>
+    <div class="edu"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8Z"/></svg><div><b>IBB Institut für Berufliche Bildung</b><span><span data-de>Weiterbildung AWS Cloud · 10/2025 – 03/2026</span><span data-en>AWS cloud training · 10/2025 – 03/2026</span></span></div></div>
+    <div class="edu"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><div><b>Comcave.College</b><span><span data-de>System- und Datenbankadministration, Schwerpunkt Azure · 2022 – 2023</span><span data-en>System & database administration, Azure focus · 2022 – 2023</span></span></div></div>
+
+    <h2 class="h2" style="margin-top:34px"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-de>Sprachen</span><span data-en>Languages</span></h2>
+    <div class="langs">
+      <div class="lg"><span class="fl">🇯🇴</span><div><b><span data-de>Arabisch</span><span data-en>Arabic</span></b><small><span data-de>Muttersprache</span><span data-en>Native</span></small></div></div>
+      <button class="lg" onclick="openDoc('b2')"><span class="fl">🇩🇪</span><div><b><span data-de>Deutsch</span><span data-en>German</span></b><small>telc B2 ↗</small></div></button>
+      <div class="lg"><span class="fl">🇬🇧</span><div><b><span data-de>Englisch</span><span data-en>English</span></b><small><span data-de>fließend</span><span data-en>Fluent</span></small></div></div>
+      <div class="lg"><span class="fl">🇺🇦</span><div><b><span data-de>Ukrainisch</span><span data-en>Ukrainian</span></b><small><span data-de>sehr gut</span><span data-en>Very good</span></small></div></div>
+      <div class="lg"><span class="fl">🇷🇺</span><div><b><span data-de>Russisch</span><span data-en>Russian</span></b><small><span data-de>fließend</span><span data-en>Fluent</span></small></div></div>
     </div>
   </div>
 </div></section>
 
-<section id="bildung"><div class="wrap">
-  <p class="eyebrow reveal"><span data-de>Bildung & Sprachen</span><span data-en>Education & Languages</span></p>
-  <h2 class="reveal"><span data-de>Fundament und Weiterbildung</span><span data-en>Foundation and training</span></h2>
-  <p class="sub reveal"><span data-de>Ingenieurstudium in der Ukraine, in Deutschland offiziell bewertet – plus gezielte Cloud-Weiterbildung.</span><span data-en>Engineering degree from Ukraine, officially evaluated in Germany – plus focused cloud training.</span></p>
-  <div class="two">
-    <div class="panel reveal">
-      <div class="when" style="font:600 13px Inter;color:var(--az)">2007 – 2013</div>
-      <h3 style="margin-top:6px"><span data-de>Bachelor Computer Engineering & Fachingenieur Computersysteme und -netze</span><span data-en>Bachelor in Computer Engineering & Specialist Degree in Computer Systems and Networks</span></h3>
-      <div class="org"><span data-de>Nationale Technische Universität Saporischschja, Ukraine</span><span data-en>Zaporizhzhia National Technical University, Ukraine</span></div>
-      <p><span data-de>Die ZAB (Kultusministerkonferenz) ordnet den Abschluss als deutschen Hochschulabschluss ein, vom Niveau her zwischen Bachelor und Master.</span><span data-en>The German ZAB (Standing Conference of Education Ministers) rates the degree as a German university degree, at a level between Bachelor and Master.</span></p>
-      <div class="degrees">
-        <button class="deg" onclick="openDoc('bachelor')">
-          <span class="dy">2012</span>
-          <span class="dt"><span data-de>Bachelor Computer Engineering</span><span data-en>Bachelor in Computer Engineering</span></span>
-          <span class="dv"><span data-de>Diplom ansehen</span><span data-en>View diploma</span> →</span>
-        </button>
-        <button class="deg" onclick="openDoc('specialist')">
-          <span class="dy">2013</span>
-          <span class="dt"><span data-de>Fachingenieur Computersysteme und -netze</span><span data-en>Specialist in Computer Systems and Networks</span></span>
-          <span class="dv"><span data-de>Diplom ansehen</span><span data-en>View diploma</span> →</span>
-        </button>
-      </div>
-      <span class="hl">✓ <span data-de>ZAB-Zeugnisbewertung 2020 · Diplome mit Apostille</span><span data-en>ZAB evaluation 2020 · diplomas with apostille</span></span><br>
-      <button class="docbtn" onclick="openDoc('zab')">📄 <span data-de>ZAB-Bewertung ansehen</span><span data-en>View ZAB evaluation</span></button>
-    </div>
-    <div class="panel reveal">
-      <h3><span data-de>Weiterbildung</span><span data-en>Further training</span></h3>
-      <div style="margin-top:14px">
-        <div style="font:600 13px Inter;color:var(--aws)">10/2025 – 03/2026</div>
-        <div style="font-weight:600;margin-top:2px">AWS Cloud</div>
-        <div class="org">IBB Institut für Berufliche Bildung AG</div>
-      </div>
-      <div style="margin-top:18px">
-        <div style="font:600 13px Inter;color:var(--az)">09/2022 – 02/2023</div>
-        <div style="font-weight:600;margin-top:2px"><span data-de>System- und Datenbankadministration, Schwerpunkt Azure</span><span data-en>System & database administration, Azure focus</span></div>
-        <div class="org">Comcave.College</div>
-      </div>
-      <div style="margin-top:18px">
-        <div style="font:600 13px Inter;color:var(--ok)">04/2022 – 07/2022</div>
-        <div style="font-weight:600;margin-top:2px"><span data-de>Deutschkurs, Abschluss telc B2</span><span data-en>German course, telc B2 exam</span></div>
-        <div class="org">Sprachwerkstatt Paderborn</div>
-      </div>
-      <div style="margin-top:18px">
-        <div style="font:600 13px Inter;color:var(--ok)">2018 – 2020</div>
-        <div style="font-weight:600;margin-top:2px"><span data-de>Deutschkurse, Vorbereitung auf den Umzug nach Deutschland</span><span data-en>German courses, preparing the move to Germany</span></div>
-        <div class="org"><span data-de>Jordanien · ab 05/2019 in Deutschland</span><span data-en>Jordan · from 05/2019 in Germany</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="panel reveal" style="margin-top:22px">
-    <h3><span data-de>Sprachen</span><span data-en>Languages</span></h3>
-    <div class="langs" style="margin-top:18px">
-      <div class="lrow"><span data-de>Arabisch</span><span data-en>Arabic</span><div class="bar"><i data-w="100"></i></div><small><span data-de>Muttersprache</span><span data-en>Native</span></small></div>
-      <div class="lrow"><span data-de>Englisch</span><span data-en>English</span><div class="bar"><i data-w="88"></i></div><small><span data-de>fließend</span><span data-en>Fluent</span></small></div>
-      <div class="lrow"><span data-de>Russisch</span><span data-en>Russian</span><div class="bar"><i data-w="88"></i></div><small><span data-de>fließend</span><span data-en>Fluent</span></small></div>
-      <div class="lrow"><span data-de>Ukrainisch</span><span data-en>Ukrainian</span><div class="bar"><i data-w="78"></i></div><small><span data-de>sehr gut</span><span data-en>Very good</span></small></div>
-      <div class="lrow"><span data-de>Deutsch</span><span data-en>German</span><div class="bar"><i data-w="70"></i></div><small><button class="mini" style="padding:3px 9px" onclick="openDoc('b2')">telc B2 ↗</button></small></div>
-    </div>
+<section class="dark" id="contact"><div class="wrap">
+  <h2 class="h2 reveal"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span data-de>Kontakt</span><span data-en>Contact</span></h2>
+  <div class="contact reveal">
+    <a class="cc" href="mailto:ahmadclh@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><div><small>E-Mail</small><span>ahmadclh@gmail.com</span></div></a>
+    <a class="cc" href="tel:+4917630414742"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><div><small><span data-de>Telefon</span><span data-en>Phone</span></small><span>+49 176 30414742</span></div></a>
+    <a class="cc" href="https://www.linkedin.com/in/ahmad-mosis-352b9bb6/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><div><small>LinkedIn</small><span>ahmad-mosis</span></div></a>
+    <div class="cc"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small><span data-de>Standort</span><span data-en>Location</span></small><span>Paderborn · OWL · Remote</span></div></div>
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
-  <p class="eyebrow reveal">Skills</p>
-  <h2 class="reveal"><span data-de>Womit ich arbeite</span><span data-en>What I work with</span></h2>
-  <p class="sub reveal"><span data-de>Klassische Administration und Cloud – dazu der Wille, Abläufe selbst zu automatisieren.</span><span data-en>Classic administration and cloud – plus the drive to automate things myself.</span></p>
-  <div class="skills">
-    <div class="panel reveal"><div class="ico">🖥️</div><h3>Windows & Identity</h3>
-      <div class="tags"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">DNS</span><span class="tag"><span data-de>Gruppenrichtlinien</span><span data-en>Group Policy</span></span><span class="tag"><span data-de>Rechteverwaltung</span><span data-en>Permissions</span></span><span class="tag">VMware</span></div></div>
-    <div class="panel reveal"><div class="ico" style="background:rgba(255,159,28,.12)">☁️</div><h3>Cloud</h3>
-      <div class="tags"><span class="tag">Azure Compute</span><span class="tag">Azure Networking</span><span class="tag">Storage</span><span class="tag">RBAC</span><span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">IAM</span></div></div>
-    <div class="panel reveal"><div class="ico" style="background:rgba(56,211,159,.12)">🛠️</div><h3>Support & Tools</h3>
-      <div class="tags"><span class="tag">1st/2nd Level Support</span><span class="tag"><span data-de>Störungsanalyse</span><span data-en>Troubleshooting</span></span><span class="tag"><span data-de>Netzwerkgrundlagen</span><span data-en>Networking basics</span></span><span class="tag">Git & GitHub</span><span class="tag">Google Workspace</span><span class="tag">Microsoft Office</span></div></div>
+<footer><div class="wrap">
+  <a class="brand" href="#home"><svg class="ic" viewBox="0 0 48 48"><path d="M14 36a9 9 0 0 1-1.4-17.9A12 12 0 0 1 35.6 16 9.5 9.5 0 0 1 35 36Z"/></svg>
+    <div><b>Ahmad Mosis</b><small data-de>IT-Systemadministrator · Cloud</small><small data-en>IT System Administrator · Cloud</small></div></a>
+  <div class="links">
+    <a href="#home">Home</a><a href="#about"><span data-de>Über mich</span><span data-en>About</span></a><a href="#experience"><span data-de>Erfahrung</span><span data-en>Experience</span></a><a href="#skills">Skills</a><a href="#certs"><span data-de>Zertifikate</span><span data-en>Certifications</span></a><a href="#contact"><span data-de>Kontakt</span><span data-en>Contact</span></a>
   </div>
-</div></section>
-
-<section id="kontakt"><div class="wrap">
-  <div class="box reveal">
-    <p class="eyebrow"><span data-de>Kontakt</span><span data-en>Contact</span></p>
-    <h2><span data-de>Lassen Sie uns sprechen</span><span data-en>Let's talk</span></h2>
-    <p class="sub" style="margin:0 auto"><span data-de>Ich freue mich über eine Nachricht – für eine Stelle in Paderborn, in OWL oder remote.</span><span data-en>Happy to hear from you – for a role in Paderborn, the OWL region or remote.</span></p>
-    <div class="clist">
-      <a href="mailto:ahmadclh@gmail.com">✉️ ahmadclh@gmail.com</a>
-      <a href="tel:+4917630414742">📞 +49 176 30414742</a>
-      <a href="https://www.linkedin.com/in/ahmad-mosis-352b9bb6/" target="_blank" rel="noopener">in LinkedIn ↗</a>
-      <a href="https://www.credly.com/users/ahmad-mosis" target="_blank" rel="noopener">🏅 Credly ↗</a>
-      <span>📍 Paderborn</span>
-    </div>
-  </div>
-</div></section>
-
-<footer>© 2026 Ahmad Mosis · <span data-de>Paderborn, Deutschland</span><span data-en>Paderborn, Germany</span></footer>
+  <div class="copy">© 2026 Ahmad Mosis · Paderborn</div>
+</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeDoc()">
   <div class="mbox">
-    <div class="mhead"><div><h3 id="mt"></h3><small id="ms"></small></div>
-      <button class="x" onclick="closeDoc()" aria-label="Schließen">✕</button></div>
+    <div class="mhead"><div><h3 id="mt"></h3><small id="ms"></small></div><button class="x" onclick="closeDoc()" aria-label="Schließen">✕</button></div>
     <div class="mbody" id="mb"><img id="mi" alt=""></div>
     <div class="mfoot">
       <div class="pager" id="pg"><button id="pv" onclick="page(-1)">‹</button><span id="pn"></span><button id="nx" onclick="page(1)">›</button></div>
@@ -450,73 +389,26 @@ const DOCS={
   zab:{t:'ZAB – Zeugnisbewertung für ausländische Hochschulqualifikationen',de:'Kultusministerkonferenz, Bonn · 15.04.2020',en:'Standing Conference of Education Ministers, Bonn · 15 Apr 2020',img:['docs/zab-1.jpg','docs/zab-2.jpg','docs/zab-3.jpg']},
   etts:{t:'Emirates Technical & Thermal Systems – Arbeitszeugnis',de:'Abu Dhabi · 04/2014 – 10/2016',en:'Employment certificate · Abu Dhabi · 04/2014 – 10/2016',img:['docs/ets.jpg']}
 };
-let L='de',cur=null,pi=0;
-function setLang(l){L=l;document.documentElement.lang=l;bde.classList.toggle('on',l==='de');ben.classList.toggle('on',l==='en');
-  try{localStorage.setItem('am-lang',l)}catch(e){}
-  if(location.hash==='#de'||location.hash==='#en'||!location.hash){try{history.replaceState(null,'','#'+l)}catch(e){}}
-  if(cur)fill();}
-function fill(){const d=DOCS[cur];mt.textContent=d.t;ms.textContent=d[L];
-  mi.src=d.img[pi];mi.alt=d.t;mb.classList.remove('zoom');mb.scrollTop=0;
-  const n=d.img.length;pg.style.visibility=n>1?'visible':'hidden';pn.textContent=(pi+1)+' / '+n;pv.disabled=pi===0;nx.disabled=pi===n-1;
-  hint.textContent=L==='de'?'Bild anklicken zum Vergrößern':'Click image to zoom';
-  if(d.v){ml.style.display='';ml.href=d.v;ml.textContent=L==='de'?d.vde:d.ven}else ml.style.display='none';}
-function openDoc(k){cur=k;pi=0;fill();modal.classList.add('on');document.body.style.overflow='hidden';}
-function closeDoc(){modal.classList.remove('on');document.body.style.overflow='';cur=null;}
+const $=id=>document.getElementById(id);let L='de',cur=null,pi=0;
+function setLang(l){L=l;document.documentElement.lang=l;$('bde').classList.toggle('on',l==='de');$('ben').classList.toggle('on',l==='en');
+  try{localStorage.setItem('am-lang',l)}catch(e){}try{history.replaceState(null,'','#'+l)}catch(e){}if(cur)fill();}
+function fill(){const d=DOCS[cur];$('mt').textContent=d.t;$('ms').textContent=d[L];const mi=$('mi');mi.src=d.img[pi];mi.alt=d.t;$('mb').classList.remove('zoom');$('mb').scrollTop=0;
+  const n=d.img.length;$('pg').style.visibility=n>1?'visible':'hidden';$('pn').textContent=(pi+1)+' / '+n;$('pv').disabled=pi===0;$('nx').disabled=pi===n-1;
+  $('hint').textContent=L==='de'?'Bild anklicken zum Vergrößern':'Click image to zoom';
+  const ml=$('ml');if(d.v){ml.style.display='';ml.href=d.v;ml.textContent=L==='de'?d.vde:d.ven}else ml.style.display='none';}
+function openDoc(k){cur=k;pi=0;fill();$('modal').classList.add('on');document.body.style.overflow='hidden';}
+function closeDoc(){$('modal').classList.remove('on');document.body.style.overflow='';cur=null;}
 function page(s){const n=DOCS[cur].img.length;pi=Math.max(0,Math.min(n-1,pi+s));fill();}
-mi.onclick=()=>mb.classList.toggle('zoom');
+$('mi').onclick=()=>$('mb').classList.toggle('zoom');
 addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')closeDoc();if(e.key==='ArrowRight')page(1);if(e.key==='ArrowLeft')page(-1);});
-
-(function(){let l=null;const h=location.hash.slice(1);if(h==='en'||h==='de')l=h;
-  if(!l){try{l=localStorage.getItem('am-lang')}catch(e){}}
-  if(!l)l=(navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';
-  setLang(l);})();
-
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+(function(){let l=null;const h=location.hash.slice(1);if(h==='en'||h==='de')l=h;if(!l){try{l=localStorage.getItem('am-lang')}catch(e){}}
+  if(!l)l=(navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';setLang(l);})();
+document.querySelectorAll('.links a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#de'||id==='#en')return;e.preventDefault();document.querySelector(id).scrollIntoView({behavior:'smooth'});}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* 3D tilt */
-const fine=matchMedia('(pointer:fine)').matches, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function tilt(el,max){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  el.style.transform=`rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');});
-  el.addEventListener('pointerleave',()=>el.style.transform='');}
-if(fine&&!still){document.querySelectorAll('.cert').forEach(c=>tilt(c,16));tilt(photo,14);}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-/* 3D network globe */
-(function(){
-  if(!window.THREE)return;
-  const cv=document.getElementById('globe'),hero=document.getElementById('hero');
-  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
-  R.setPixelRatio(Math.min(devicePixelRatio,2));
-  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=7.2;
-  const G=new THREE.Group();S.add(G);
-  const N=window.innerWidth<700?140:260,pts=[],pos=[];
-  for(let i=0;i<N;i++){const p=Math.acos(1-2*(i+.5)/N),t=Math.PI*(1+Math.sqrt(5))*i;
-    const v=new THREE.Vector3(Math.cos(t)*Math.sin(p),Math.sin(t)*Math.sin(p),Math.cos(p)).multiplyScalar(2.3);pts.push(v);pos.push(v.x,v.y,v.z);}
-  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  G.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x6fb6ff,size:.045,transparent:true,opacity:.9})));
-  const lp=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(pts[i].distanceTo(pts[j])<.5)lp.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z);
-  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
-  G.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3b9cff,transparent:true,opacity:.18})));
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.006,8,160),new THREE.MeshBasicMaterial({color:0xff9f1c,transparent:true,opacity:.45}));
-  ring.rotation.x=1.25;G.add(ring);
-  const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.5,.004,8,160),new THREE.MeshBasicMaterial({color:0x8b7bff,transparent:true,opacity:.35}));
-  ring2.rotation.x=1.9;ring2.rotation.y=.4;G.add(ring2);
-  const sat=new THREE.Mesh(new THREE.SphereGeometry(.06,16,16),new THREE.MeshBasicMaterial({color:0xffb54d}));G.add(sat);
-  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-  function size(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
-    G.position.x=w>900?1.9:0;G.position.y=w>900?0:1.2;C.updateProjectionMatrix();}
-  size();addEventListener('resize',size);
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0,vis=true;
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
-  (function loop(){requestAnimationFrame(loop);if(!vis)return;t+=still?0:.004;
-    G.rotation.y=t+mx*.5;G.rotation.x=.25+my*.3;ring.rotation.z=t*1.5;
-    sat.position.set(Math.cos(t*4)*3.1,Math.sin(t*4)*3.1*Math.cos(1.25),Math.sin(t*4)*3.1*Math.sin(1.25));
-    R.render(S,C);})();
-})();
+const secs=['home','about','skills','certs','experience','contact'];
+addEventListener('scroll',()=>{let c='home';secs.forEach(s=>{const el=$(s);if(el&&el.getBoundingClientRect().top<120)c=s});
+  document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));},{passive:true});
 </script>
 </body>
 </html>
